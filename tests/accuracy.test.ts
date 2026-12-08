@@ -1,0 +1,114 @@
+// Checks the app's food database against official values for 30+ common foods.
+// Reference values come from tests/reference/reference-values.json, produced by an independent
+// Python reader of the official files (and the live Open Food Facts API for barcodes).
+import { describe, it, expect, beforeAll } from 'vitest';
+import { DatabaseSync } from 'node:sqlite';
+import { readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { NUTRIENTS, NUTRIENT_BY_ID } from '../src/shared/nutrients.ts';
+import { scale } from '../src/shared/nutrition.ts';
+import { barcodeVariants } from '../src/shared/barcode.ts';
+
+const ROOT = join(import.meta.dirname, '..');
+const DB = join(ROOT, 'public', 'data', 'foods.sqlite');
+const ref = JSON.parse(readFileSync(join(ROOT, 'tests', 'reference', 'reference-values.json'), 'utf8'));
+const KEYS_CHECKED = ['energy', 'protein', 'fat', 'carbs', 'fiber', 'sugars', 'sodium', 'potassium', 'calcium', 'iron', 'vitd', 'vitc'];
+
+let db: DatabaseSync;
+beforeAll(() => {
+  if (!existsSync(DB)) throw new Error('public/data/foods.sqlite not found: run "npm run data" first');
+  db = new DatabaseSync(DB, { readOnly: true });
+});
+
+function foodBySource(src: string, srcId: string) {
+  return db.prepare('SELECT * FROM food WHERE src=? AND src_id=?').get(src, srcId) as any;
+}
+function per100(foodId: number) {
+  const out: Record<string, number> = {};
+  for (const r of db.prepare('SELECT nutrient_id, amount FROM food_nutrient WHERE food_id=?').all(foodId) as any[])
+    out[NUTRIENT_BY_ID[r.nutrient_id].key] = r.amount;
+  return out;
+}
+// "Within rounding": the official value rounded to the source's own precision.
+function close(actual: number, expected: number, src: string) {
+  const tol = src === 'off' ? Math.max(0.05, Math.abs(expected) * 0.005) : Math.max(1e-6, Math.abs(expected) * 1e-9);
+  return Math.abs(actual - expected) <= tol;
+}
+
+describe(`official values for ${ref.foods.length} reference foods`, () => {
+  it('has at least 30 reference foods', () => expect(ref.foods.length).toBeGreaterThanOrEqual(30));
+
+  for (const f of ref.foods) {
+    it(`${f.src} ${f.src_id}: ${f.why}`, () => {
+      const food = f.src === 'off' ? (db.prepare('SELECT * FROM food WHERE barcode IN (' + barcodeVariants(f.src_id).map(() => '?').join(',') + ')').get(...barcodeVariants(f.src_id)) as any) : foodBySource(f.src, f.src_id);
+      expect(food, 'food is in the database').toBeTruthy();
+      const got = per100(food.id);
+      for (const k of KEYS_CHECKED) {
+        const want = f.per100g[k];
+        if (want === undefined) {
+          // Never invent a value: if the official source has no data, neither do we.
+          if (f.src !== 'off' && !(k === 'energy' && f.src === 'fdc_foundation')) expect(got[k], `${k} should be "no data"`).toBeUndefined();
+          continue;
+        }
+        expect(got[k], `${k} missing`).toBeDefined();
+        expect(close(got[k], want, f.src), `${k}: app ${got[k]} vs official ${want}`).toBe(true);
+      }
+    });
+  }
+});
+
+describe('portions and scaling', () => {
+  it('CNF household measures are stored with their official gram weights', () => {
+    for (const f of ref.foods.filter((x: any) => x.src === 'cnf' && x.portions?.length)) {
+      const food = foodBySource('cnf', f.src_id);
+      const ps = db.prepare('SELECT label_en, grams FROM portion WHERE food_id=?').all(food.id) as any[];
+      for (const p of f.portions) expect(ps.some((x) => x.label_en === p.label && Math.abs(x.grams - p.grams) < 1e-9), `${f.name}: ${p.label}`).toBe(true);
+    }
+  });
+
+  it('1 large egg = official per-100 g values × its gram weight', () => {
+    const egg = foodBySource('cnf', '125');
+    const large = db.prepare(`SELECT grams FROM portion WHERE food_id=? AND label_en LIKE '%large%'`).get(egg.id) as any;
+    expect(large, 'CNF has a "large" egg measure').toBeTruthy();
+    const official = ref.foods.find((x: any) => x.src === 'cnf' && x.src_id === '125').per100g;
+    const s = scale(per100(egg.id), large.grams);
+    expect(s.energy).toBeCloseTo((official.energy * large.grams) / 100, 9);
+    expect(s.protein).toBeCloseTo((official.protein * large.grams) / 100, 9);
+  });
+});
+
+describe('data rules', () => {
+  it('no nutrient value is NaN, and the only negatives are flagged published USDA carbs-by-difference', () => {
+    const nan = db.prepare('SELECT count(*) n FROM food_nutrient WHERE amount != amount').get() as any;
+    expect(nan.n).toBe(0);
+    const neg = db.prepare(`SELECT f.src, fn.nutrient_id, f.flags FROM food_nutrient fn JOIN food f ON f.id=fn.food_id WHERE fn.amount < 0`).all() as any[];
+    for (const r of neg) {
+      expect(r.src).toBe('fdc_foundation');
+      expect(r.nutrient_id).toBe(3);
+      expect(r.flags).toContain('negative_carbs_published');
+    }
+  });
+  it('every food records its source and source ID', () => {
+    const bad = db.prepare(`SELECT count(*) n FROM food WHERE src IS NULL OR src_id IS NULL OR src_id='' OR badge NOT IN ('verified','label','community')`).get() as any;
+    expect(bad.n).toBe(0);
+  });
+  it('every source has license and credit text for the About page', () => {
+    for (const s of db.prepare('SELECT * FROM source').all() as any[]) {
+      expect(s.license, s.id).toBeTruthy();
+      expect(s.credit, s.id).toBeTruthy();
+    }
+  });
+  it('Canadian milk shows Canadian vitamin D fortification (CNF, not USDA)', () => {
+    const milk = per100(foodBySource('cnf', '61').id);
+    // value itself is checked against the official file above; here we only check it is present
+    expect(milk.vitd).toBeGreaterThan(0);
+  });
+  it('SR Legacy duplicates of CNF foods are hidden, not deleted', () => {
+    const n = db.prepare(`SELECT count(*) n FROM food WHERE src='fdc_sr' AND hidden=1`).get() as any;
+    expect(n.n).toBeGreaterThan(1000);
+  });
+  it('all tracked nutrients are defined in the database', () => {
+    const ids = (db.prepare('SELECT id FROM nutrient').all() as any[]).map((r) => r.id);
+    expect(ids.sort()).toEqual(NUTRIENTS.map((n) => n.id).sort());
+  });
+});

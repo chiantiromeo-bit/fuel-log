@@ -1,0 +1,35 @@
+{
+  "name": "nutrition-tracker",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "test": "vitest run",
+    "download": "node scripts/data/download.ts",
+    "data": "node scripts/data/download.ts && node scripts/data/build.ts",
+    "build-db": "node scripts/data/build.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "csv-parse": "^7.0.3",
+    "fflate": "^0.8.4",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@sqlite.org/sqlite-wasm": "^3.54.1-build1",
+    "barcode-detector": "^3.2.5",
+    "preact": "^11.3.0",
+    "tesseract.js": "^7.0.0",
+    "uplot": "^1.6.32"
+  },
+  "private": true
+}

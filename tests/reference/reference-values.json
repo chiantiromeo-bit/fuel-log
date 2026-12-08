@@ -1,0 +1,1099 @@
+{
+ "generated": "2026-12-07",
+ "foods": [
+  {
+   "src": "cnf",
+   "src_id": "841",
+   "name": "Chicken, broiler, breast, skinless, boneless, meat, raw",
+   "why": "chicken breast, skinless boneless, raw",
+   "per100g": {
+    "protein": 22.5,
+    "fat": 2.62,
+    "carbs": 0.0,
+    "energy": 120.0,
+    "sugars": 0.0,
+    "fiber": 0.0,
+    "calcium": 5.0,
+    "iron": 0.37,
+    "potassium": 334.0,
+    "sodium": 45.0,
+    "vitd": 0.0,
+    "vitc": 0.0
+   },
+   "portions": [
+    {
+     "label": "1 breast",
+     "grams": 272.0
+    },
+    {
+     "label": "125 g",
+     "grams": 125.0
+    },
+    {
+     "label": "1 food guide serving = 90g",
+     "grams": 90.0
+    }
+   ]
+  },
+  {
+   "src": "cnf",
+   "src_id": "842",
+   "name": "Chicken, broiler, breast, meat, roasted",
+   "why": "chicken breast, roasted",
+   "per100g": {
+    "protein": 31.02,
+    "fat": 3.57,
+    "carbs": 0.0,
+    "energy": 165.0,
+    "sugars": 0.0,
+    "fiber": 0.0,
+    "calcium": 15.0,
+    "iron": 1.04,
+    "potassium": 256.0,
+    "sodium": 74.0,
+    "vitd": 0.1,
+    "vitc": 0.0
+   },
+   "portions": [
+    {
+     "label": "1 breast",
+     "grams": 172.0
+    },
+    {
+     "label": "100 ml chopped or diced",
+     "grams": 59.175
+    },
+    {
+     "label": "250 ml chopped or diced",
+     "grams": 147.936
+    }
+   ]
+  },
+  {
+   "src": "cnf",
+   "src_id": "125",
+   "name": "Egg, chicken, whole, fresh or frozen, raw",
+   "why": "egg, whole, raw",
+   "per100g": {
+    "protein": 12.268,
+    "fat": 10.608,
+    "carbs": 0.793,
+    "energy": 152.0,
+    "sugars": 0.77,
+    "fiber": 0.0,
+    "calcium": 50.211,
+    "iron": 1.758,
+    "potassium": 124.838,
+    "sodium": 121.664,
+    "vitd": 1.538,
+    "vitc": 0.0
+   },
+   "portions": [
+    {
+     "label": "1 large egg",
+     "grams": 52.61
+    },
+    {
+     "label": "1 small egg",
+     "grams": 39.13
+    },
+    {
+     "label": "125 ml",
+     "grams": 128.381
+    }
+   ]
+  },
+  {
+   "src": "cnf",
+   "src_id": "130",
+   "name": "Egg, chicken, whole, cooked, boiled in shell, hard-cooked",
+   "why": "egg, hard-boiled",
+   "per100g": {
+    "protein": 11.8,
+    "fat": 10.012,
+    "carbs": 1.85,
+    "energy": 141.0,
+    "sugars": 0.77,
+    "fiber": 0.0,
+    "calcium": 44.816,
+    "iron": 1.387,
+    "potassium": 113.743,
+    "sodium": 125.456,
+    "vitd": 1.43895,
+    "vitc": 0.0
+   },
+   "portions": [
+    {
+     "label": "1 large egg",
+     "grams": 50.0
+    },
+    {
+     "label": "100 ml chopped",
+     "grams": 57.481
+    },
+    {
+     "label": "15 ml",
+     "grams": 8.615
+    }
+   ]
+  },
+  {
+   "src": "cnf",
+   "src_id": "61",
+   "name": "Milk, fluid, partly skimmed, 2% M.F.",
+   "why": "milk 2% M.F. (Canadian vitamin D fortification)",
+   "per100g": {
+    "protein": 3.31,
+    "fat": 1.839,
+    "carbs": 4.38,
+    "energy": 47.0,
+    "sugars": 4.24,
+    "fiber": 0.0,
+    "calcium": 120.0,
+    "iron": 0.15,
+    "potassium": 163.0,
+    "sodium": 54.2,
+    "vitd": 1.939337522,
+    "vitc": 0.2
+   },
+   "portions": [
+    {
+     "label": "100 ml",
+     "grams": 103.128
+    },
+    {
+     "label": "250 ml",
+     "grams": 257.819
+    }
+   ]
+  },
+  {
+   "src": "cnf",
+   "src_id": "4471",
+   "name": "Grains, rice, white, long-grain, regular, dry",
+   "why": "white long-grain rice, dry",
+   "per100g": {
+    "protein": 7.13,
+    "fat": 0.66,
+    "carbs": 79.95,
+    "energy": 365.0,
+    "sugars": 0.12,
+    "fiber": 0.97,
+    "calcium": 28.0,
+    "iron": 0.8,
+    "potassium": 115.0,
+    "sodium": 5.0,
+    "vitd": 0.0,
+    "vitc": 0.0
+   },
+   "portions": [
+    {
+     "label": "100 ml",
+     "grams": 78.191
+    },
+    {
+     "label": "250 ml",
+     "grams": 195.478
+    },
+    {
+     "label": "45 g",
+     "grams": 45.0
+    }
+   ]
+  },
+  {
+   "src": "cnf",
+   "src_id": "4473",
+   "name": "Grains, rice, white, long-grain, parboiled, cooked",
+   "why": "parboiled long-grain rice, cooked",
+   "per100g": {
+    "protein": 2.91,
+    "fat": 0.37,
+    "carbs": 26.05,
+    "energy": 123.0,
+    "sugars": 0.11,
+    "fiber": 0.9,
+    "calcium": 19.0,
+    "iron": 0.24,
+    "potassium": 56.0,
+    "sodium": 2.0,
+    "vitd": 0.0,
+    "vitc": 0.0
+   },
+   "portions": [
+    {
+     "label": "100 ml",
+     "grams": 73.964
+    },
+    {
+     "label": "125 ml",
+     "grams": 92.456
+    },
+    {
+     "label": "250 ml",
+     "grams": 184.911
+    }
+   ]
+  },
+  {
+   "src": "cnf",
+   "src_id": "1704",
+   "name": "Banana, raw",
+   "why": "banana, raw",
+   "per100g": {
+    "protein": 1.09,
+    "fat": 0.33,
+    "carbs": 22.84,
+    "energy": 89.0,
+    "sugars": 12.23,
+    "fiber": 1.74,
+    "calcium": 5.0,
+    "iron": 0.26,
+    "potassium": 358.0,
+    "sodium": 1.0,
+    "vitd": 0.0,
+    "vitc": 8.7
+   },
+   "portions": [
+    {
+     "label": "100 ml mashed",
+     "grams": 95.102
+    },
+    {
+     "label": "100 ml slices",
+     "grams": 63.401
+    },
+    {
+     "label": "125 ml slices",
+     "grams": 79.252
+    }
+   ]
+  },
+  {
+   "src": "cnf",
+   "src_id": "1696",
+   "name": "Apple, raw, with skin",
+   "why": "apple with skin, raw",
+   "per100g": {
+    "protein": 0.26,
+    "fat": 0.17,
+    "carbs": 13.81,
+    "energy": 52.0,
+    "sugars": 10.39,
+    "fiber": 1.9,
+    "calcium": 6.0,
+    "iron": 0.12,
+    "potassium": 107.0,
+    "sodium": 1.0,
+    "vitd": 0.0,
+    "vitc": 4.6
+   },
+   "portions": [
+    {
+     "label": "100 ml slices",
+     "grams": 46.072
+    },
+    {
+     "label": "100 ml chopped",
+     "grams": 52.832
+    },
+    {
+     "label": "1 medium fruit (7cm dia)",
+     "grams": 182.0
+    }
+   ]
+  },
+  {
+   "src": "cnf",
+   "src_id": "4067",
+   "name": "Bread, whole wheat, commercial",
+   "why": "whole wheat bread, commercial",
+   "per100g": {
+    "protein": 10.7,
+    "fat": 3.03,
+    "carbs": 45.64,
+    "energy": 257.0,
+    "sugars": 3.24,
+    "fiber": 6.28,
+    "calcium": 73.0,
+    "iron": 2.42,
+    "potassium": 205.0,
+    "sodium": 593.0,
+    "vitd": 0.33,
+    "vitc": 0.0
+   },
+   "portions": [
+    {
+     "label": "1 slice",
+     "grams": 36.0
+    },
+    {
+     "label": "1 slice = food guide portion",
+     "grams": 35.0
+    },
+    {
+     "label": "50 g",
+     "grams": 50.0
+    }
+   ]
+  },
+  {
+   "src": "cnf",
+   "src_id": "3399",
+   "name": "Peanut butter, smooth type, fat, sugar and salt added",
+   "why": "peanut butter, smooth",
+   "per100g": {
+    "protein": 22.21,
+    "fat": 51.36,
+    "carbs": 22.31,
+    "energy": 598.0,
+    "sugars": 10.49,
+    "fiber": 5.6,
+    "calcium": 49.0,
+    "iron": 1.74,
+    "potassium": 558.0,
+    "sodium": 426.0,
+    "vitd": 0.0,
+    "vitc": 0.0
+   },
+   "portions": [
+    {
+     "label": "100 ml",
+     "grams": 109.045
+    },
+    {
+     "label": "250 ml",
+     "grams": 272.626
+    },
+    {
+     "label": "30 ml",
+     "grams": 32.715
+    }
+   ]
+  },
+  {
+   "src": "cnf",
+   "src_id": "6979",
+   "name": "Yogourt (yogurt), Greek style, fat free, 0-0.5% M.F., plain",
+   "why": "Greek yogurt, plain, fat free",
+   "per100g": {
+    "protein": 10.53,
+    "fat": 0.04,
+    "carbs": 3.21,
+    "energy": 58.0,
+    "sugars": 3.2,
+    "fiber": 0.0,
+    "calcium": 109.0,
+    "iron": 0.11,
+    "potassium": 147.0,
+    "sodium": 33.0,
+    "vitd": 0.0,
+    "vitc": 0.0
+   },
+   "portions": [
+    {
+     "label": "100 ml",
+     "grams": 101.01
+    },
+    {
+     "label": "125 ml",
+     "grams": 126.26
+    },
+    {
+     "label": "175 ml",
+     "grams": 176.77
+    }
+   ]
+  },
+  {
+   "src": "cnf",
+   "src_id": "119",
+   "name": "Cheese, cheddar, mild",
+   "why": "cheddar, mild",
+   "per100g": {
+    "protein": 23.29,
+    "fat": 31.756,
+    "carbs": 10.27,
+    "energy": 418.0,
+    "sugars": 0.13,
+    "fiber": 0.0,
+    "calcium": 800.0,
+    "iron": 1.26,
+    "potassium": 83.0,
+    "sodium": 784.0,
+    "vitd": 0.2,
+    "vitc": 0.0
+   },
+   "portions": [
+    {
+     "label": "100 ml shredded",
+     "grams": 47.76
+    },
+    {
+     "label": "100 ml diced",
+     "grams": 55.79
+    },
+    {
+     "label": "100 ml melted",
+     "grams": 103.128
+    }
+   ]
+  },
+  {
+   "src": "cnf",
+   "src_id": "3182",
+   "name": "Fish, salmon, atlantic, farmed, raw",
+   "why": "Atlantic salmon, farmed, raw",
+   "per100g": {
+    "protein": 20.42,
+    "fat": 13.42,
+    "carbs": 0.0,
+    "energy": 208.0,
+    "sugars": 0.0,
+    "fiber": 0.0,
+    "calcium": 9.0,
+    "iron": 0.34,
+    "potassium": 363.0,
+    "sodium": 59.0,
+    "vitd": 6.033,
+    "vitc": 3.9
+   },
+   "portions": [
+    {
+     "label": "125 g",
+     "grams": 125.0
+    },
+    {
+     "label": "1 food guide serving = 90g",
+     "grams": 90.0
+    },
+    {
+     "label": "1/2 fillet",
+     "grams": 198.0
+    }
+   ]
+  },
+  {
+   "src": "cnf",
+   "src_id": "2683",
+   "name": "Beef, ground, lean, raw",
+   "why": "ground beef, lean, raw",
+   "per100g": {
+    "protein": 19.575,
+    "fat": 13.675,
+    "carbs": 0.0,
+    "energy": 207.0,
+    "sugars": 0.0,
+    "fiber": 0.0,
+    "calcium": 10.2,
+    "iron": 1.8,
+    "potassium": 270.75,
+    "sodium": 63.475,
+    "vitd": 0.1,
+    "vitc": 0.0
+   },
+   "portions": [
+    {
+     "label": "100 g",
+     "grams": 100.0
+    },
+    {
+     "label": "1 food guide serving = 90g",
+     "grams": 90.0
+    }
+   ]
+  },
+  {
+   "src": "cnf",
+   "src_id": "2478",
+   "name": "Potato, flesh and skin, baked",
+   "why": "potato, baked, flesh and skin",
+   "per100g": {
+    "protein": 2.5,
+    "fat": 0.13,
+    "carbs": 21.15,
+    "energy": 93.0,
+    "sugars": 1.18,
+    "fiber": 2.2,
+    "calcium": 15.0,
+    "iron": 1.08,
+    "potassium": 535.0,
+    "sodium": 10.0,
+    "vitd": 0.0,
+    "vitc": 9.6
+   },
+   "portions": [
+    {
+     "label": "1 large (7.6cm to 10.8cm dia)",
+     "grams": 299.0
+    },
+    {
+     "label": "1 medium (5.7cm to 8.3cm dia)",
+     "grams": 173.0
+    },
+    {
+     "label": "1 small (4.4cm to 6.4cm dia)",
+     "grams": 138.0
+    }
+   ]
+  },
+  {
+   "src": "cnf",
+   "src_id": "2374",
+   "name": "Broccoli, raw",
+   "why": "broccoli, raw",
+   "per100g": {
+    "protein": 2.82,
+    "fat": 0.37,
+    "carbs": 6.64,
+    "energy": 34.0,
+    "sugars": 1.7,
+    "fiber": 2.4,
+    "calcium": 47.0,
+    "iron": 0.73,
+    "potassium": 316.0,
+    "sodium": 33.0,
+    "vitd": 0.0,
+    "vitc": 89.2
+   },
+   "portions": [
+    {
+     "label": "100 ml chopped",
+     "grams": 37.194
+    },
+    {
+     "label": "1 spear",
+     "grams": 31.0
+    },
+    {
+     "label": "125 ml chopped",
+     "grams": 46.492
+    }
+   ]
+  },
+  {
+   "src": "cnf",
+   "src_id": "4464",
+   "name": "Pasta (macaroni, spaghetti), enriched, cooked",
+   "why": "pasta, enriched, cooked",
+   "per100g": {
+    "protein": 5.8,
+    "fat": 0.93,
+    "carbs": 30.86,
+    "energy": 158.0,
+    "sugars": 0.56,
+    "fiber": 1.8,
+    "calcium": 7.0,
+    "iron": 1.28,
+    "potassium": 44.0,
+    "sodium": 1.0,
+    "vitd": 0.0,
+    "vitc": 0.0
+   },
+   "portions": [
+    {
+     "label": "100 ml",
+     "grams": 51.564
+    },
+    {
+     "label": "125 ml",
+     "grams": 64.455
+    },
+    {
+     "label": "215 g",
+     "grams": 215.0
+    }
+   ]
+  },
+  {
+   "src": "cnf",
+   "src_id": "2534",
+   "name": "Nuts, almonds, dried, unblanched, unroasted",
+   "why": "almonds",
+   "per100g": {
+    "protein": 21.15,
+    "fat": 49.93,
+    "carbs": 21.55,
+    "energy": 579.0,
+    "sugars": 4.35,
+    "fiber": 12.5,
+    "calcium": 269.0,
+    "iron": 3.71,
+    "potassium": 733.0,
+    "sodium": 1.0,
+    "vitd": 0.0,
+    "vitc": 0.0
+   },
+   "portions": [
+    {
+     "label": "100 ml whole",
+     "grams": 60.017
+    },
+    {
+     "label": "100 ml slices",
+     "grams": 40.152
+    },
+    {
+     "label": "100 ml ground",
+     "grams": 40.152
+    }
+   ]
+  },
+  {
+   "src": "cnf",
+   "src_id": "1616",
+   "name": "Orange, california, navel, raw",
+   "why": "navel orange, raw",
+   "per100g": {
+    "protein": 0.91,
+    "fat": 0.15,
+    "carbs": 12.54,
+    "energy": 49.0,
+    "sugars": 8.5,
+    "fiber": 2.2,
+    "calcium": 43.0,
+    "iron": 0.13,
+    "potassium": 166.0,
+    "sodium": 1.0,
+    "vitd": 0.0,
+    "vitc": 59.1
+   },
+   "portions": [
+    {
+     "label": "1 fruit (7.3 cm dia)",
+     "grams": 140.0
+    },
+    {
+     "label": "100 ml sections",
+     "grams": 69.738
+    },
+    {
+     "label": "125 ml sections",
+     "grams": 87.172
+    }
+   ]
+  },
+  {
+   "src": "cnf",
+   "src_id": "3393",
+   "name": "Lentils, mature seeds, boiled",
+   "why": "lentils, boiled",
+   "per100g": {
+    "protein": 9.02,
+    "fat": 0.38,
+    "carbs": 20.13,
+    "energy": 116.0,
+    "sugars": 1.8,
+    "fiber": 4.25,
+    "calcium": 19.0,
+    "iron": 3.33,
+    "potassium": 369.0,
+    "sodium": 2.0,
+    "vitd": 0.0,
+    "vitc": 1.5
+   },
+   "portions": [
+    {
+     "label": "100 ml",
+     "grams": 83.686
+    },
+    {
+     "label": "125 ml",
+     "grams": 104.607
+    },
+    {
+     "label": "250 ml",
+     "grams": 209.214
+    }
+   ]
+  },
+  {
+   "src": "cnf",
+   "src_id": "3404",
+   "name": "Tofu, regular, firm or extra firm (prepared with magnesium chloride and calcium sulphate or calcium chloride)",
+   "why": "tofu, firm",
+   "per100g": {
+    "protein": 9.04,
+    "fat": 4.17,
+    "carbs": 2.85,
+    "energy": 78.0,
+    "sugars": 0.6,
+    "fiber": 0.9,
+    "calcium": 140.0,
+    "iron": 1.61,
+    "potassium": 148.0,
+    "sodium": 12.0,
+    "vitd": 0.0,
+    "vitc": 0.2
+   },
+   "portions": [
+    {
+     "label": "1 piece (4.5 cm x 4 cm x 4 cm)",
+     "grams": 80.095
+    },
+    {
+     "label": "100 ml",
+     "grams": 106.51
+    },
+    {
+     "label": "250 ml",
+     "grams": 266.27
+    }
+   ]
+  },
+  {
+   "src": "cnf",
+   "src_id": "1749",
+   "name": "Strawberry, raw",
+   "why": "strawberries, raw",
+   "per100g": {
+    "protein": 0.67,
+    "fat": 0.3,
+    "carbs": 7.68,
+    "energy": 33.0,
+    "sugars": 4.89,
+    "fiber": 2.24,
+    "calcium": 16.0,
+    "iron": 0.41,
+    "potassium": 153.0,
+    "sodium": 1.0,
+    "vitd": 0.0,
+    "vitc": 58.8
+   },
+   "portions": [
+    {
+     "label": "100 ml whole",
+     "grams": 60.862
+    },
+    {
+     "label": "100 ml slices",
+     "grams": 70.161
+    },
+    {
+     "label": "100 ml halves",
+     "grams": 64.243
+    }
+   ]
+  },
+  {
+   "src": "cnf",
+   "src_id": "3671",
+   "name": "Bagel, plain (with onion, poppy seed and/or sesame seed)",
+   "why": "bagel, plain",
+   "per100g": {
+    "protein": 10.56,
+    "fat": 1.32,
+    "carbs": 52.38,
+    "energy": 264.0,
+    "sugars": 8.43,
+    "fiber": 1.6,
+    "calcium": 18.0,
+    "iron": 3.57,
+    "potassium": 107.0,
+    "sodium": 422.0,
+    "vitd": 0.0,
+    "vitc": 0.0
+   },
+   "portions": [
+    {
+     "label": "1 mini bagel (6.4cm dia)",
+     "grams": 26.0
+    },
+    {
+     "label": "1 small bagel (7.6cm dia)",
+     "grams": 69.0
+    },
+    {
+     "label": "1 medium bagel (9-10cm dia)",
+     "grams": 105.0
+    }
+   ]
+  },
+  {
+   "src": "cnf",
+   "src_id": "1464",
+   "name": "Cereal, hot, oats (oatmeal), large flakes, dry, Quaker",
+   "why": "oats, large flakes, dry (Quaker)",
+   "per100g": {
+    "protein": 13.26,
+    "fat": 7.17,
+    "carbs": 66.67,
+    "energy": 388.0,
+    "sugars": 1.0,
+    "fiber": 9.3,
+    "calcium": 52.0,
+    "iron": 3.8,
+    "potassium": 383.0,
+    "sodium": 3.0,
+    "vitd": 0.0,
+    "vitc": 0.0
+   },
+   "portions": [
+    {
+     "label": "40 g",
+     "grams": 40.0
+    },
+    {
+     "label": "1 serving",
+     "grams": 30.0
+    }
+   ]
+  },
+  {
+   "src": "fdc_sr",
+   "src_id": "171477",
+   "name": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+   "why": "chicken breast, meat only, roasted (SR)",
+   "per100g": {
+    "vitd": 0.1,
+    "fat": 3.57,
+    "carbs": 0.0,
+    "energy": 165.0,
+    "calcium": 15.0,
+    "potassium": 256.0,
+    "protein": 31.02,
+    "fiber": 0.0,
+    "iron": 1.04,
+    "sodium": 74.0,
+    "vitc": 0.0,
+    "sugars": 0.0
+   }
+  },
+  {
+   "src": "fdc_sr",
+   "src_id": "168877",
+   "name": "Rice, white, long-grain, regular, raw, enriched",
+   "why": "white rice, long-grain, regular, raw (SR)",
+   "per100g": {
+    "fat": 0.66,
+    "carbs": 79.95,
+    "energy": 365.0,
+    "calcium": 28.0,
+    "potassium": 115.0,
+    "protein": 7.13,
+    "vitc": 0.0,
+    "fiber": 1.3,
+    "iron": 4.31,
+    "sodium": 5.0,
+    "vitd": 0.0,
+    "sugars": 0.12
+   }
+  },
+  {
+   "src": "fdc_sr",
+   "src_id": "168878",
+   "name": "Rice, white, long-grain, regular, enriched, cooked",
+   "why": "white rice, long-grain, regular, cooked (SR)",
+   "per100g": {
+    "sugars": 0.05,
+    "fiber": 0.4,
+    "iron": 1.2,
+    "sodium": 1.0,
+    "vitc": 0.0,
+    "protein": 2.69,
+    "calcium": 10.0,
+    "potassium": 35.0,
+    "fat": 0.28,
+    "carbs": 28.17,
+    "energy": 130.0,
+    "vitd": 0.0
+   }
+  },
+  {
+   "src": "fdc_sr",
+   "src_id": "173944",
+   "name": "Bananas, raw",
+   "why": "banana, raw (SR)",
+   "per100g": {
+    "carbs": 22.84,
+    "energy": 89.0,
+    "vitd": 0.0,
+    "vitc": 8.7,
+    "fiber": 2.6,
+    "iron": 0.26,
+    "sodium": 1.0,
+    "protein": 1.09,
+    "sugars": 12.23,
+    "calcium": 5.0,
+    "potassium": 358.0,
+    "fat": 0.33
+   }
+  },
+  {
+   "src": "fdc_sr",
+   "src_id": "171287",
+   "name": "Egg, whole, raw, fresh",
+   "why": "egg, whole, raw (SR)",
+   "per100g": {
+    "energy": 143.0,
+    "protein": 12.56,
+    "iron": 1.75,
+    "sodium": 142.0,
+    "sugars": 0.37,
+    "calcium": 56.0,
+    "potassium": 138.0,
+    "fat": 9.51,
+    "carbs": 0.72,
+    "vitd": 2.0,
+    "vitc": 0.0,
+    "fiber": 0.0
+   }
+  },
+  {
+   "src": "fdc_sr",
+   "src_id": "169736",
+   "name": "Pasta, dry, enriched",
+   "why": "pasta, dry, enriched (SR)",
+   "per100g": {
+    "sodium": 6.0,
+    "sugars": 2.67,
+    "calcium": 21.0,
+    "potassium": 223.0,
+    "iron": 3.3,
+    "carbs": 74.67,
+    "energy": 371.0,
+    "vitc": 0.0,
+    "fat": 1.51,
+    "fiber": 3.2,
+    "protein": 13.04,
+    "vitd": 0.0
+   }
+  },
+  {
+   "src": "fdc_sr",
+   "src_id": "169737",
+   "name": "Pasta, cooked, enriched, without added salt",
+   "why": "pasta, cooked, enriched (SR)",
+   "per100g": {
+    "fat": 0.93,
+    "protein": 5.8,
+    "sugars": 0.56,
+    "calcium": 7.0,
+    "potassium": 44.0,
+    "iron": 1.28,
+    "carbs": 30.86,
+    "energy": 158.0,
+    "vitc": 0.0,
+    "fiber": 1.8,
+    "sodium": 1.0,
+    "vitd": 0.0
+   }
+  },
+  {
+   "src": "fdc_foundation",
+   "src_id": "321358",
+   "name": "Hummus, commercial",
+   "why": "Foundation format check",
+   "per100g": {
+    "vitc": 0.0,
+    "protein": 7.35,
+    "fiber": 5.4,
+    "iron": 2.41,
+    "sodium": 438,
+    "fat": 17.1,
+    "carbs": 14.9,
+    "energy": 229,
+    "calcium": 41.0,
+    "potassium": 289
+   }
+  },
+  {
+   "src": "fdc_foundation",
+   "src_id": "321360",
+   "name": "Tomatoes, grape, raw",
+   "why": "Foundation format check",
+   "per100g": {
+    "vitc": 27.2,
+    "fat": 0.63,
+    "calcium": 11.0,
+    "iron": 0.33,
+    "potassium": 260,
+    "sodium": 6.0,
+    "fiber": 2.1,
+    "protein": 0.83,
+    "carbs": 5.51,
+    "energy": 27.0
+   }
+  },
+  {
+   "src": "fdc_foundation",
+   "src_id": "321611",
+   "name": "Beans, snap, green, canned, regular pack, drained solids",
+   "why": "Foundation format check",
+   "per100g": {
+    "calcium": 36.0,
+    "fat": 0.39,
+    "carbs": 4.11,
+    "energy": 21.0,
+    "sodium": 282,
+    "iron": 0.78,
+    "protein": 1.04,
+    "potassium": 97.0
+   }
+  },
+  {
+   "src": "off",
+   "src_id": "055577101100",
+   "name": "Quick Oats",
+   "brand": "Quaker",
+   "why": "Canadian product by barcode (live OFF API)",
+   "source_url": "https://world.openfoodfacts.org/api/v2/product/055577101100?fields=code,product_name,brands,nutriments",
+   "per100g": {
+    "energy": 375,
+    "protein": 12.5,
+    "fat": 7.5,
+    "carbs": 67.5,
+    "sodium": 0,
+    "fiber": 10
+   }
+  },
+  {
+   "src": "off",
+   "src_id": "0055872101188",
+   "name": "Chocolate Milk Skimmed Milk",
+   "brand": "Natrel",
+   "why": "Canadian product by barcode (live OFF API)",
+   "source_url": "https://world.openfoodfacts.org/api/v2/product/0055872101188?fields=code,product_name,brands,nutriments",
+   "per100g": {
+    "energy": 50,
+    "protein": 3.5,
+    "fat": 1,
+    "carbs": 6.5,
+    "sodium": 75.0,
+    "fiber": 0
+   }
+  },
+  {
+   "src": "off",
+   "src_id": "0056800510164",
+   "name": "Greek Yogurt",
+   "brand": "Oikos",
+   "why": "Canadian product by barcode (live OFF API)",
+   "source_url": "https://world.openfoodfacts.org/api/v2/product/0056800510164?fields=code,product_name,brands,nutriments",
+   "per100g": {
+    "energy": 69.5652173913043,
+    "protein": 11.304347826087,
+    "fat": 0.869565217391304,
+    "carbs": 4.34782608695652,
+    "sodium": 39.130434782608695,
+    "fiber": 0
+   }
+  },
+  {
+   "src": "off",
+   "src_id": "0068721006008",
+   "name": "English Muffins",
+   "brand": "Dempster's",
+   "why": "Canadian product by barcode (live OFF API)",
+   "source_url": "https://world.openfoodfacts.org/api/v2/product/0068721006008?fields=code,product_name,brands,nutriments",
+   "per100g": {
+    "energy": 228.070175438596,
+    "protein": 8.7719298245614,
+    "fat": 2.63157894736842,
+    "carbs": 42.1052631578947,
+    "sodium": 385.96491228070204,
+    "fiber": 1.75438596491228
+   }
+  }
+ ]
+}

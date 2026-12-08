@@ -1,0 +1,11 @@
+node_modules/
+dist/
+data/raw/
+data/build/
+public/data/foods.sqlite
+*.part
+data-download.log
+data/build-log.txt
+data/ref-log.txt
+data/test-log.txt
+public/data/foods-meta.json
