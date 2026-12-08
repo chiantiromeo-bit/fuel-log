@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07",
+ "generated": "2026-12-08",
  "foods": [
   {
    "src": "cnf",
@@ -994,7 +994,8 @@
     "carbs": 14.9,
     "energy": 229,
     "calcium": 41.0,
-    "potassium": 289
+    "potassium": 289,
+    "sugars": 0.34
    }
   },
   {
@@ -1028,7 +1029,8 @@
     "sodium": 282,
     "iron": 0.78,
     "protein": 1.04,
-    "potassium": 97.0
+    "potassium": 97.0,
+    "sugars": 1.29
    }
   },
   {

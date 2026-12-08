@@ -53,3 +53,13 @@ export function checkPer100g(n: Per100, opts: { liquid?: boolean } = {}): Qualit
 }
 
 const round = (x: number) => Math.round(x);
+
+/** Nutrients a Canadian Nutrition Facts table does not have to list. When a community (Open Food Facts)
+ *  entry has exactly 0 for one of these, it usually means "not on the label", not a measured zero,
+ *  so it is stored as "no data" instead. */
+export const OPTIONAL_ON_CA_LABEL = ['magnesium', 'zinc', 'vitd', 'vitc', 'b12'];
+export function dropUnlistedZeros(per100: Record<string, number>) {
+  let dropped = false;
+  for (const k of OPTIONAL_ON_CA_LABEL) if (per100[k] === 0) { delete per100[k]; dropped = true; }
+  return dropped;
+}

@@ -4,24 +4,26 @@
 // Usage: node scripts/data/build.ts [--skip-off]
 import { DatabaseSync } from 'node:sqlite';
 import { createReadStream, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync, renameSync } from 'node:fs';
-import { createGunzip } from 'node:zlib';
+import { createGunzip, gzipSync, constants as zc } from 'node:zlib';
 import { StringDecoder } from 'node:string_decoder';
 import { join } from 'node:path';
 import { unzipSync, strFromU8 } from 'fflate';
 import { parse } from 'csv-parse/sync';
 import { SOURCES, STATIC_SOURCES } from './sources.ts';
 import { NUTRIENTS } from '../../src/shared/nutrients.ts';
-import { checkPer100g } from '../../src/shared/quality.ts';
+import { checkPer100g, dropUnlistedZeros } from '../../src/shared/quality.ts';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const RAW = join(ROOT, 'data', 'raw');
-const OUT_DIR = join(ROOT, 'public', 'data');
-const OUT = join(OUT_DIR, 'foods.sqlite');
+const OUT_DIR = join(ROOT, 'public', 'data'); // what the app downloads
+const OUT = join(ROOT, 'data', 'build', 'foods.sqlite'); // full DB, also used by the tests
+const OUT_GZ = join(OUT_DIR, 'foods.sqlite.gz');
 const REPORT = join(ROOT, 'data', 'build', 'report.json');
 const skipOff = process.argv.includes('--skip-off');
 
 mkdirSync(OUT_DIR, { recursive: true });
 mkdirSync(join(ROOT, 'data', 'build'), { recursive: true });
+if (existsSync(join(OUT_DIR, 'foods.sqlite'))) rmSync(join(OUT_DIR, 'foods.sqlite')); // older layout
 const TMP = OUT + '.building';
 if (existsSync(TMP)) rmSync(TMP);
 
@@ -337,6 +339,7 @@ async function buildOff() {
       if (v != null) per100[key] = v * factor;
     }
     const flags: string[] = [];
+    if (dropUnlistedZeros(per100)) flags.push('unlisted_zero_dropped');
     if (per100.energy == null) {
       const kj = num(get('energy-kj_100g'));
       if (kj != null) { per100.energy = kj / 4.184; flags.push('kcal_from_kj'); }
@@ -375,7 +378,12 @@ async function buildOff() {
       barcode: code, grp: tidy(get('main_category_en')) || null, badge: 'community', rank: 4, flags, nutrients,
       servingG, servingLabel: tidy(get('serving_size')) || null, quantity: tidy(get('quantity')) || null,
     });
-    if (servingG) insPortion.run(id, `1 serving (${tidy(get('serving_size'))})`, `1 portion (${tidy(get('serving_size'))})`, servingG, 'label_serving');
+    if (servingG) {
+      const ss = tidy(get('serving_size'));
+      // "40 g" -> "1 serving (40 g)"; "1 bar (40 g)" or "1 serving (40 g)" are kept as written.
+      const en = !ss ? '1 serving' : /[a-z]/i.test(ss.replace(/[0-9.,/\s]+(g|ml|mL)\b/g, '')) ? ss : `1 serving (${ss})`;
+      insPortion.run(id, en, ss ? `1 portion (${ss})` : '1 portion', servingG, 'label_serving');
+    }
     seen.set(code, { id, t });
     r.kept++;
   }
@@ -453,6 +461,8 @@ renameSync(TMP, OUT);
 const size = statSync(OUT).size;
 report.size_bytes = size;
 writeFileSync(REPORT, JSON.stringify(report, null, 2));
-writeFileSync(join(OUT_DIR, 'foods-meta.json'), JSON.stringify({ version: report.built, bytes: size, counts: report.counts }, null, 2));
-console.log(`\nDone in ${((Date.now() - t0) / 1000).toFixed(0)} s → public/data/foods.sqlite (${(size / 1e6).toFixed(1)} MB)`);
+const gz = gzipSync(readFileSync(OUT), { level: zc.Z_BEST_COMPRESSION });
+writeFileSync(OUT_GZ, gz);
+writeFileSync(join(OUT_DIR, 'foods-meta.json'), JSON.stringify({ version: report.built, bytes: size, gzBytes: gz.length, counts: report.counts }, null, 2));
+console.log(`\nDone in ${((Date.now() - t0) / 1000).toFixed(0)} s → data/build/foods.sqlite (${(size / 1e6).toFixed(1)} MB), public/data/foods.sqlite.gz (${(gz.length / 1e6).toFixed(1)} MB)`);
 console.table(report.counts);

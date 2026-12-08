@@ -1,7 +1,7 @@
 {
   "name": "nutrition-tracker",
   "version": "1.0.0",
-  "description": "",
+  "description": "Fuel Log: personal nutrition tracker (PWA) using official food databases",
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
@@ -9,7 +9,13 @@
     "test": "vitest run",
     "download": "node scripts/data/download.ts",
     "data": "node scripts/data/download.ts && node scripts/data/build.ts",
-    "build-db": "node scripts/data/build.ts"
+    "build-db": "node scripts/data/build.ts",
+    "vendor": "node scripts/copy-vendor.ts",
+    "predev": "node scripts/copy-vendor.ts",
+    "prebuild": "node scripts/copy-vendor.ts",
+    "deploy": "node scripts/deploy.ts",
+    "icons": "node scripts/make-icons.ts",
+    "check": "tsc -p ."
   },
   "keywords": [],
   "author": "",
@@ -17,6 +23,7 @@
   "type": "module",
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^24.19.4",
     "csv-parse": "^7.0.3",
     "fflate": "^0.8.4",
     "typescript": "^7.0.2",
@@ -25,11 +32,17 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
+    "@preact/signals": "^2.11.4",
     "@sqlite.org/sqlite-wasm": "^3.54.1-build1",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/fra": "^1.0.0",
     "barcode-detector": "^3.2.5",
     "preact": "^11.3.0",
     "tesseract.js": "^7.0.0",
     "uplot": "^1.6.32"
   },
-  "private": true
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  }
 }

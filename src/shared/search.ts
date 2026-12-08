@@ -18,8 +18,22 @@ export function normalize(s: string) {
 
 const STOP = new Set(['and', 'with', 'the', 'of', 'et', 'de', 'du', 'des', 'la', 'le', 'les', 'avec', 'a', 'an', 'au', 'aux', 'en']);
 
+/** Plural -> singular stem ("bananes" -> "banane", "eggs" -> "egg", "choux" -> "chou").
+ *  Words are matched as substrings, so the stem still finds the plural form in food names. */
+export function stem(w: string) {
+  if (w.length >= 5 && /ies$/.test(w)) return w.slice(0, -3) + 'y'; // berries -> berry
+  if (w.length >= 4 && /[^s][sx]$/.test(w)) return w.slice(0, -1);
+  return w;
+}
+
 export function queryWords(q: string) {
-  return normalize(q).split(' ').filter((w) => w.length >= 3 && !STOP.has(w));
+  return normalize(q).split(' ').filter((w) => w.length >= 3 && !STOP.has(w)).map(stem);
+}
+
+/** Short tokens with a digit ("2%", "1%", "0") are too short for the trigram index but matter
+ *  ("lait 2%"), so they are used when scoring. */
+export function numberTokens(q: string) {
+  return normalize(q).split(' ').filter((w) => w.length < 3 && /[0-9]/.test(w));
 }
 
 export function trigrams(w: string) {
@@ -52,16 +66,27 @@ function wordScore(word: string, textWords: string[]) {
   return best;
 }
 
-export function scoreHit(words: string[], row: Record<string, any>) {
+// CNF puts a category before some names ("Grains, rice, white…", "Snacks, banana chips"): the real head is next.
+const CATEGORY = new Set(['grains', 'grains cerealiers', 'snacks', 'grignotises']);
+function headWord(name: string) {
+  const parts = name.split(',').map((x) => normalize(x)).filter(Boolean);
+  const seg = parts.length > 1 && CATEGORY.has(parts[0]) ? parts[1] : parts[0] ?? '';
+  return seg.split(' ')[0] ?? '';
+}
+
+export function scoreHit(words: string[], row: Record<string, any>, nums: string[] = []) {
   const text = normalize([row.name_en, row.name_fr, row.brand].filter(Boolean).join(' '));
   const textWords = text.split(' ');
   let s = 0;
   for (const w of words) s += wordScore(w, textWords);
   s /= Math.max(1, words.length);
+  for (const n of nums) s += textWords.includes(n) ? 0.2 : -0.2;
   // The first word of a food name is its "head" ("Chicken, broiler, breast…"): matching it matters most.
-  const head = normalize(row.name_en || '').split(' ')[0] ?? '';
-  if (words.some((w) => head.startsWith(w))) s += 0.15;
-  s -= (row.rank - 1) * 0.04; // source priority
+  const heads = [row.name_en, row.name_fr].filter(Boolean).map(headWord);
+  if (words.some((w) => heads.some((h) => h.startsWith(w)))) s += 0.15;
+  // Source priority: lab-analysed data (CNF, then USDA) ahead of label/community data. The step is large
+  // enough that a verified food matching every word beats a community product with a nicer-looking name.
+  s -= (row.rank - 1) * 0.09;
   s -= Math.min(0.15, (row.name_en?.length ?? 0) / 1500); // prefer simple names
   if (row.state === 'raw') s += 0.01;
   return s;
@@ -69,10 +94,11 @@ export function scoreHit(words: string[], row: Record<string, any>) {
 
 export function searchFoods(q: Query, text: string, limit = 40): SearchHit[] {
   const words = queryWords(text);
+  const nums = numberTokens(text);
   if (!words.length) return [];
   const seen = new Map<number, SearchHit>();
   const add = (rows: Record<string, any>[]) => {
-    for (const r of rows) if (!seen.has(r.id)) seen.set(r.id, { ...(r as any), score: scoreHit(words, r) });
+    for (const r of rows) if (!seen.has(r.id)) seen.set(r.id, { ...(r as any), score: scoreHit(words, r, nums) });
   };
   // 1) all words present as substrings
   add(q(`SELECT ${COLS} FROM food_fts JOIN food f ON f.id = food_fts.rowid

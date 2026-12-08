@@ -53,7 +53,8 @@ export function recipePer100(ingredients: { per100: Per100; grams: number }[], c
 export function fmt(a: Amount | number | null | undefined, decimals = 0): string {
   if (a == null) return 'no data';
   if (typeof a === 'number') return round(a, decimals);
-  if (a.of === 0 || a.missing === a.of) return 'no data';
+  if (a.of === 0) return '0'; // nothing logged yet: the total really is zero
+  if (a.missing === a.of) return 'no data';
   return (a.missing ? '≥ ' : '') + round(a.value, decimals);
 }
 

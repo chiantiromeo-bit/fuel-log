@@ -8,15 +8,17 @@ import { join } from 'node:path';
 import { NUTRIENTS, NUTRIENT_BY_ID } from '../src/shared/nutrients.ts';
 import { scale } from '../src/shared/nutrition.ts';
 import { barcodeVariants } from '../src/shared/barcode.ts';
+import { searchFoods } from '../src/shared/search.ts';
+import { OPTIONAL_ON_CA_LABEL } from '../src/shared/quality.ts';
 
 const ROOT = join(import.meta.dirname, '..');
-const DB = join(ROOT, 'public', 'data', 'foods.sqlite');
+const DB = join(ROOT, 'data', 'build', 'foods.sqlite');
 const ref = JSON.parse(readFileSync(join(ROOT, 'tests', 'reference', 'reference-values.json'), 'utf8'));
 const KEYS_CHECKED = ['energy', 'protein', 'fat', 'carbs', 'fiber', 'sugars', 'sodium', 'potassium', 'calcium', 'iron', 'vitd', 'vitc'];
 
 let db: DatabaseSync;
 beforeAll(() => {
-  if (!existsSync(DB)) throw new Error('public/data/foods.sqlite not found: run "npm run data" first');
+  if (!existsSync(DB)) throw new Error('data/build/foods.sqlite not found: run "npm run data" first');
   db = new DatabaseSync(DB, { readOnly: true });
 });
 
@@ -48,6 +50,11 @@ describe(`official values for ${ref.foods.length} reference foods`, () => {
         if (want === undefined) {
           // Never invent a value: if the official source has no data, neither do we.
           if (f.src !== 'off' && !(k === 'energy' && f.src === 'fdc_foundation')) expect(got[k], `${k} should be "no data"`).toBeUndefined();
+          continue;
+        }
+        if (f.src === 'off' && want === 0 && OPTIONAL_ON_CA_LABEL.includes(k)) {
+          // A 0 for a nutrient Canadian labels need not list means "not on the label": stored as no data.
+          expect(got[k], `${k}: unlisted 0 should be "no data"`).toBeUndefined();
           continue;
         }
         expect(got[k], `${k} missing`).toBeDefined();
@@ -111,4 +118,22 @@ describe('data rules', () => {
     const ids = (db.prepare('SELECT id FROM nutrient').all() as any[]).map((r) => r.id);
     expect(ids.sort()).toEqual(NUTRIENTS.map((n) => n.id).sort());
   });
+});
+
+describe('search (English, French, typos; verified data first)', () => {
+  const find = (t: string, n = 5) => searchFoods((sql, p) => db.prepare(sql).all(...(p as any[])) as any[], t, n);
+  it('French query finds the verified CNF food first', () => {
+    const top = find('poitrine de poulet')[0];
+    expect(top.src).toBe('cnf');
+    expect(top.name_fr).toMatch(/poitrine/i);
+  });
+  it('English query', () => expect(find('chicken breast')[0].name_en).toMatch(/^Chicken.*breast/));
+  it('tolerates a typo', () => expect(find('bananna').map((h) => h.name_en)).toContain('Banana, raw'));
+  it('ignores accents', () => expect(find('yogourt grec')[0].name_fr).toMatch(/Grec/));
+  it('handles plurals (bananes, strawberries)', () => {
+    expect(find('bananes')[0].name_en).toBe('Banana, raw');
+    expect(find('strawberries')[0].name_en).toBe('Strawberry, raw');
+  });
+  it('category-prefixed CNF names rank for their real food', () => expect(find('cooked rice')[0].src).toBe('cnf'));
+  it('uses short number tokens like 2%', () => expect(find('lait 2%')[0].name_fr).toMatch(/2% M\.G\./));
 });
