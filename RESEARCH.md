@@ -17,7 +17,7 @@ Researched on 2026-12-07. Everything here comes from official pages, data files 
    - It reflects Canadian fortification, such as vitamin D in milk.
    - This should be your #1 source.
 2. **USDA FoodData Central** fills the gaps. It's public domain, and SR Legacy has 7,793 lab-based foods.
-   - Its *branded* product data covers only the US and New Zealand, **not Canada**. So it won't help with barcodes from IGA or Maxi.
+   - Its *branded* product data covers only the US and New Zealand, **not Canada**. So it won't help with barcodes from Canadian grocery stores.
 3. **Canadian barcodes come from Open Food Facts.** It has about 131,700 products tagged Canada, entered by volunteers. Each one is quality-checked automatically before it's shown and gets a "Community" badge.
 4. **Your Android phone can scan barcodes natively in Chrome.** No paid scanner is needed.
 5. **AI photo calorie estimates are about 30–36% off on average** and consistently **under**-count big meals by 250–345 kcal. For an athlete, that's the dangerous direction. AI will only *suggest* food matches; numbers always come from the database.
