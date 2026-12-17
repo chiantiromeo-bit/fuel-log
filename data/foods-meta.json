@@ -1,0 +1,32 @@
+{
+  "version": "2026-12-08T14:07:36.561Z",
+  "bytes": 61620224,
+  "gzBytes": 25265680,
+  "counts": [
+    {
+      "src": "cnf",
+      "n": 5993,
+      "hidden": 0
+    },
+    {
+      "src": "fdc_fndds",
+      "n": 5432,
+      "hidden": 0
+    },
+    {
+      "src": "fdc_foundation",
+      "n": 424,
+      "hidden": 0
+    },
+    {
+      "src": "fdc_sr",
+      "n": 7793,
+      "hidden": 4448
+    },
+    {
+      "src": "off",
+      "n": 97809,
+      "hidden": 0
+    }
+  ]
+}
