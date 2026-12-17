@@ -91,7 +91,7 @@ export function ScanView({ params }: { params: Record<string, string> }) {
       if (id) return go('/food/' + encodeURIComponent('db:' + id), { meal, date });
     } catch (e) { setErr((e as Error).message); }
     if (!navigator.onLine) {
-      setStatus(`${c} is not in the on-phone database, and you're offline.`);
+      setStatus(`${c} is not in the database on this device, and you're offline.`);
       return;
     }
     try {
@@ -112,7 +112,7 @@ export function ScanView({ params }: { params: Record<string, string> }) {
       <h1>Scan a barcode</h1>
       {!err && !code && <div class="scanbox"><video ref={video} playsInline muted /><div class="aim" /></div>}
       {err && <p class="error">{err}</p>}
-      <p class="hint">{status}</p>
+      {!(err && status === 'Starting camera…') && <p class="hint">{status}</p>}
       {code && (
         <div class="card">
           <p>Barcode <b>{code}</b></p>
@@ -121,8 +121,8 @@ export function ScanView({ params }: { params: Record<string, string> }) {
           <button class="ghost" onClick={() => location.reload()}>Scan another</button>
         </div>
       )}
-      <form class="row-actions" onSubmit={(e) => { e.preventDefault(); const c = manual.replace(/\D/g, ''); if (!validCheckDigit(c)) return say('That barcode number is not valid (check digit). Check the digits.'); stop.current(); setCode(c); }}>
-        <input inputMode="numeric" placeholder="or type the barcode digits" value={manual} onInput={(e) => setManual((e.target as HTMLInputElement).value)} />
+      <form class="row-actions lookup" onSubmit={(e) => { e.preventDefault(); const c = manual.replace(/\D/g, ''); if (!validCheckDigit(c)) return say('That barcode number is not valid (check digit). Check the digits.'); stop.current(); setCode(c); }}>
+        <input inputMode="numeric" placeholder="Type the barcode" value={manual} onInput={(e) => setManual((e.target as HTMLInputElement).value)} />
         <button type="submit">Look up</button>
       </form>
     </div>

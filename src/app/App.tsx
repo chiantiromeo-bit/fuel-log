@@ -28,7 +28,7 @@ export function App() {
     const on = () => setOnline(true), off = () => setOnline(false);
     addEventListener('online', on);
     addEventListener('offline', off);
-    foods.status().catch((e) => setDbError(e.message)); // start loading the food database right away
+    foods.init().catch((e) => setDbError(e.message)); // start loading the food database right away
     return () => { removeEventListener('online', on); removeEventListener('offline', off); };
   }, []);
 
@@ -53,14 +53,15 @@ export function App() {
       {!online && <div class="banner warn">Offline: search, logging and your data work normally. Barcode lookups of new products and voice input need internet.</div>}
       {p && (
         <div class="banner">
+          {p.stage === 'open' && 'Opening the food database…'}
           {p.stage === 'download' && `Downloading the food database (one time)… ${p.total ? Math.round((p.done / p.total) * 100) + '%' : (p.done / 1e6).toFixed(1) + ' MB'}`}
           {p.stage === 'unpack' && 'Unpacking the food database…'}
-          {p.stage === 'install' && 'Saving the food database on your phone…'}
+          {p.stage === 'install' && 'Saving the food database on this device…'}
         </div>
       )}
       {dbError && (
         <div class="banner error">
-          {dbError} <button class="link" onClick={() => { setDbError(null); foods.status().catch((e) => setDbError(e.message)); }}>Try again</button>
+          {dbError} <button class="link" onClick={() => { setDbError(null); foods.init().catch((e) => setDbError(e.message)); }}>Try again</button>
         </div>
       )}
       <main>{view}</main>

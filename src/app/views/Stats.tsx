@@ -60,6 +60,7 @@ export function StatsView() {
       </select>
       <Chart dates={dates} values={dates.map((_, i) => (byDate.get(dates[i])!.length && totals[i][key].missing < totals[i][key].of ? totals[i][key].value : null))}
         target={settings.profile ? dates.map((d) => targetsFor(settings, dayType.get(d) as any)?.find((t) => t.key === key)) : []} unit={n.unit} />
+      {tgt(key) && <p class="hint">Dashed line: your target{tgt(key)!.max != null && tgt(key)!.min != null ? ' (low end). Dotted line: the high end' : tgt(key)!.max != null ? '. Dotted line: the upper limit' : ''}.</p>}
       <p class="hint">{logged.length} of {dates.length} days logged. Days with nothing logged are left blank, not counted as zero.</p>
 
       <section class="card">
@@ -72,7 +73,7 @@ export function StatsView() {
               <div class="nrow">
                 <span class="nn">{x.name_en}</span>
                 <span class="nv">{a == null ? '–' : (incomplete(x.key) ? '≥ ' : '') + round(a, x.decimals)}<small> {x.unit}</small></span>
-                {t && <span class="nt">{targetText(t)}</span>}
+                {settings.profile && <span class="nt">{t ? targetText(t) : ''}</span>}
               </div>
             );
           })}
@@ -111,8 +112,9 @@ function Chart({ dates, values, target, unit }: { dates: string[]; values: (numb
     const accent = css.getPropertyValue('--accent').trim() || '#1f6f5c';
     const plot = new uPlot({
       width: node.clientWidth, height: 220, legend: { show: false }, cursor: { show: true },
-      scales: { x: { time: true }, y: { range: (_u, _min, max) => [0, Math.max(1, (max ?? 0) * 1.1)] } },
-      axes: [{ stroke: '#888', grid: { show: false } }, { stroke: '#888', size: 48, label: unit }],
+      scales: { x: { time: true, range: (_u, a, b) => [a - 43200, b + 43200] }, y: { range: (_u, _min, max) => [0, Math.max(1, (max ?? 0) * 1.1)] } },
+      axes: [{ stroke: '#888', grid: { show: false }, space: 60, incrs: [86400, 2 * 86400, 7 * 86400, 14 * 86400, 30 * 86400],
+        values: (_u, ts) => ts.map((t) => new Date(t * 1000).toLocaleDateString('en-CA', { month: 'short', day: 'numeric' })) }, { stroke: '#888', grid: { stroke: 'rgba(136,136,136,.2)', width: 1 }, ticks: { show: false }, size: 48, label: unit }],
       series: [
         {},
         { label: 'intake', stroke: accent, fill: accent + '33', paths: uPlot.paths.bars!({ size: [0.7, 40] }), points: { show: false } },

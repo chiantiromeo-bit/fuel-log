@@ -39,6 +39,7 @@ describe('portion resolution uses official measures only', () => {
   it('cup uses the food’s own cup measure', () => expect(resolveAmount(2, 'cup', rice)!.grams).toBe(316));
   it('ml uses the food’s official density', () => expect(resolveAmount(1, 'cup', milk)!.grams).toBe(258));
   it('size words pick the matching measure', () => expect(resolveAmount(2, 'large', egg)!.grams).toBe(100));
+  it('"2 eggs" means large eggs', () => expect(resolveAmount(2, null, [{ label_en: '1 small egg', grams: 39 }, { label_en: '1 medium egg', grams: 46 }, { label_en: '1 large egg', grams: 52.6 }])!.grams).toBeCloseTo(105.2));
   it('no unit picks a medium piece', () => expect(resolveAmount(1, null, egg)!.grams).toBe(44));
   it('returns null instead of guessing', () => {
     expect(resolveAmount(1, 'cup', egg)).toBeNull();

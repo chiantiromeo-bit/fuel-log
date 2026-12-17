@@ -123,7 +123,7 @@ export function LabelView({ params }: { params: Record<string, string> }) {
             📷 Take a photo of the Nutrition Facts table
             <input type="file" accept="image/*" capture="environment" onChange={(e) => onPhoto((e.target as HTMLInputElement).files?.[0])} />
           </label>
-          <p class="hint">Flat, well-lit, filling the frame. Reading happens on your phone; the photo is not uploaded or saved. First use downloads the reader (~17 MB, then works offline).</p>
+          <p class="hint">Flat, well-lit, filling the frame. Reading happens on this device; the photo is not uploaded or saved. First use downloads the reader (~17 MB, then works offline).</p>
           {ocr.busy && <p class="hint">Reading the label… {Math.round(ocr.progress * 100)}%</p>}
           {ocr.error && <p class="error">{ocr.error}</p>}
           {ocr.found && <p class="note">Read {ocr.found.length} values. <b>Check every number against the label</b>; OCR often misreads digits (e.g. 8↔3, 0↔6).</p>}

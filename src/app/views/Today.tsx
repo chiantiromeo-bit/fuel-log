@@ -6,8 +6,8 @@ import { today, addDays, prettyDate, go, say, targetsFor } from '../util.ts';
 import { Badge, NutrientTable, Bar, targetText } from '../ui.tsx';
 
 const MEAL_NAMES: Record<Meal, string> = { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', snacks: 'Snacks' };
-const DAY_TYPES: { v: DayType; label: string }[] = [
-  { v: 'rest', label: 'Rest day' }, { v: 'training', label: 'Training' }, { v: 'hard', label: 'Hard / 2 sessions' }, { v: 'meet', label: 'Meet day' },
+const DAY_TYPES: { v: DayType; label: string; title?: string }[] = [
+  { v: 'rest', label: 'Rest' }, { v: 'training', label: 'Training' }, { v: 'hard', label: 'Hard', title: 'Hard day or 2 sessions' }, { v: 'meet', label: 'Meet' },
 ];
 
 export function TodayView({ params }: { params: Record<string, string> }) {
@@ -51,7 +51,7 @@ export function TodayView({ params }: { params: Record<string, string> }) {
 
       <div class="daytype">
         {DAY_TYPES.map((d) => (
-          <button class={'chip' + ((day.type ?? 'training') === d.v ? ' on' : '')} onClick={() => store.putDay({ ...day, date, type: d.v })}>{d.label}</button>
+          <button title={d.title} aria-pressed={(day.type ?? 'training') === d.v} class={'chip' + ((day.type ?? 'training') === d.v ? ' on' : '')} onClick={() => store.putDay({ ...day, date, type: d.v })}>{d.label}</button>
         ))}
       </div>
 
@@ -94,7 +94,7 @@ export function TodayView({ params }: { params: Record<string, string> }) {
             ))}
             <div class="mactions">
               <button onClick={() => go('/add', { meal, date })}>+ Add food</button>
-              <button class="ghost" onClick={() => repeatYesterday(meal)}>↻ Repeat yesterday</button>
+              <button class="ghost" title="Copy this meal from yesterday" aria-label="Repeat yesterday" onClick={() => repeatYesterday(meal)}>{items.length ? '↻ Repeat' : '↻ Repeat yesterday'}</button>
               {items.length > 0 && <button class="ghost" onClick={() => saveMeal(meal, items)}>☆ Save meal</button>}
             </div>
           </section>

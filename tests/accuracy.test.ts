@@ -8,7 +8,8 @@ import { join } from 'node:path';
 import { NUTRIENTS, NUTRIENT_BY_ID } from '../src/shared/nutrients.ts';
 import { scale } from '../src/shared/nutrition.ts';
 import { barcodeVariants } from '../src/shared/barcode.ts';
-import { searchFoods } from '../src/shared/search.ts';
+import { searchFoods, queryWords, numberTokens } from '../src/shared/search.ts';
+import { STAPLES } from '../src/shared/staples.ts';
 import { OPTIONAL_ON_CA_LABEL } from '../src/shared/quality.ts';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -135,5 +136,27 @@ describe('search (English, French, typos; verified data first)', () => {
     expect(find('strawberries')[0].name_en).toBe('Strawberry, raw');
   });
   it('category-prefixed CNF names rank for their real food', () => expect(find('cooked rice')[0].src).toBe('cnf'));
+  it('everyday words show the ordinary official food first', () => {
+    const want: Record<string, string> = {
+      'eggs': 'Egg, chicken, whole, fresh or frozen, raw', 'oeufs': 'Egg, chicken, whole, fresh or frozen, raw',
+      'cooked rice': 'Grains, rice, white, long-grain, regular, cooked', 'riz cuit': 'Grains, rice, white, long-grain, regular, cooked',
+      'milk 2%': 'Milk, fluid, partly skimmed, 2% M.F.', 'milk 1%': 'Milk, fluid, partly skimmed, 1% M.F.',
+      'chocolate milk': 'Milk, fluid, chocolate, partly skimmed, 2% M.F.', 'pomme': 'Apple, raw, with skin',
+      'honey': 'Sweets, honey, strained or extracted', 'butter': 'Butter, regular',
+    };
+    for (const [t, name] of Object.entries(want)) expect(find(t)[0].name_en, t).toBe(name);
+  });
+  it('every everyday-word entry exists, and no word points to two foods', () => {
+    const keys = new Map<string, string>();
+    for (const [id, names] of STAPLES) {
+      expect(db.prepare("SELECT id FROM food WHERE src='cnf' AND src_id=? AND hidden=0").get(id), id).toBeTruthy();
+      for (const n of names.split('|')) {
+        const k = [...queryWords(n), ...numberTokens(n)].sort().join(' ');
+        expect(k, n).not.toBe('');
+        expect(keys.get(k) ?? id, n).toBe(id);
+        keys.set(k, id);
+      }
+    }
+  });
   it('uses short number tokens like 2%', () => expect(find('lait 2%')[0].name_fr).toMatch(/2% M\.G\./));
 });

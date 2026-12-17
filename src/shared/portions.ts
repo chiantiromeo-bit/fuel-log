@@ -53,8 +53,8 @@ export function resolveAmount(amount: number, unit: Unit | null, portions: Porti
     const p = re && measures.find((x) => re.test(x.label_en) || (x.label_fr ? re.test(x.label_fr) : false));
     return p ? { grams: (amount * p.grams) / leadAmount(p.label_en), via: p.label_en } : null;
   }
-  // No unit ("2 eggs", "a banana"): a per-piece measure, preferring "medium"
-  const piece = measures.find((p) => /\bmedium\b/i.test(p.label_en)) ?? measures.find((p) => WORDS.piece!.test(p.label_en)) ?? measures.find((p) => /^1 (small|large|extra)/i.test(p.label_en));
+  // No unit ("2 eggs", "a banana"): a per-piece measure, preferring "medium" (eggs: "large", the usual size in Canada)
+  const piece = measures.find((p) => /^1 large egg\b/i.test(p.label_en)) ?? measures.find((p) => /\bmedium\b/i.test(p.label_en)) ?? measures.find((p) => WORDS.piece!.test(p.label_en)) ?? measures.find((p) => /^1 (small|large|extra)/i.test(p.label_en));
   return piece ? { grams: (amount * piece.grams) / leadAmount(piece.label_en), via: piece.label_en } : null;
 }
 

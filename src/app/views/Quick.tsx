@@ -111,6 +111,7 @@ export function QuickView({ params }: { params: Record<string, string> }) {
               {l.hits.map((h, k) => <option value={k}>{h.name_en}{h.brand ? ` (${h.brand})` : ''} · {SOURCE_SHORT[h.src] ?? h.src}</option>)}
             </select>
           ) : <p class="error">No food found for "{l.piece.food}". Try other words or search manually.</p>}
+          {l.food && l.food.name_en.length > 30 && <p class="full">{l.food.name_en}</p>}
           {l.food && (
             <div class="qamt">
               <Badge badge={l.food.badge} />

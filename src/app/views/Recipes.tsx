@@ -93,7 +93,7 @@ export function RecipeEditView({ id, params }: { id: string; params: Record<stri
         {items.map((it, i) => (
           <div class="row">
             <div class="rn"><span>{it.food.name}</span><small>{SOURCE_SHORT[it.food.src] ?? it.food.src} · <Badge badge={it.food.badge} /></small></div>
-            <div class="rv">
+            <div class="rv ring">
               <input class="small" type="number" inputMode="decimal" value={it.grams} onInput={(e) => setItems(items.map((x, j) => (j === i ? { ...x, grams: Number((e.target as HTMLInputElement).value) } : x)))} /> g
               <button class="icon del" onClick={() => setItems(items.filter((_, j) => j !== i))}>×</button>
             </div>

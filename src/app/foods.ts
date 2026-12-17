@@ -39,6 +39,7 @@ export type DbFood = {
 };
 
 export const foods = {
+  init: () => call<void>('init'),
   status: () => call<{ storage: string; version: string; counts: { src: string; n: number }[] }>('status'),
   search: (text: string, limit?: number) => call<SearchHit[]>('search', text, limit),
   food: (id: number) => call<DbFood | null>('food', id),

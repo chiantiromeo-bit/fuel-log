@@ -74,7 +74,7 @@ export function SettingsView() {
       <h1>Me</h1>
       <section class="card form">
         <h2>Profile</h2>
-        <p class="hint">Used only to compute your starting targets. Stored on this phone only.</p>
+        <p class="hint">Used only to compute your starting targets. Stored on this device only.</p>
         <Field label="Age (years)"><input type="number" inputMode="numeric" value={p.age ?? ''} onInput={(e) => setP({ ...p, age: Number((e.target as HTMLInputElement).value) })} /></Field>
         <Field label="Sex (for the Health Canada equations)">
           <select value={p.sex} onChange={(e) => setP({ ...p, sex: (e.target as HTMLSelectElement).value as any })}><option value="male">Male</option><option value="female">Female</option></select>
@@ -112,7 +112,7 @@ export function SettingsView() {
 
       <section class="card">
         <h2>Your data</h2>
-        <p class="hint">Everything you log stays on this phone (browser storage). Clearing Chrome's site data for this app deletes it, so download a backup now and then.</p>
+        <p class="hint">Everything you log stays on this device (browser storage). Clearing Chrome's site data for this app deletes it, so download a backup now and then.</p>
         <div class="col">
           <button onClick={() => exportCsv('entries')}>Export all entries (CSV)</button>
           <button onClick={() => exportCsv('daily')}>Export daily totals (CSV)</button>
@@ -127,7 +127,7 @@ export function SettingsView() {
         {db ? (
           <p class="hint">
             {db.counts.map((c) => `${c.src}: ${c.n.toLocaleString()}`).join(' · ')}<br />
-            Stored {db.storage === 'opfs' ? 'on your phone (works offline)' : 'in memory only (re-downloads each time: your browser blocked on-device storage)'}.
+            Stored {db.storage === 'opfs' ? 'on this device (works offline)' : 'in memory only (re-downloads each time: your browser blocked on-device storage)'}.
           </p>
         ) : <p class="hint">Loading…</p>}
         <button onClick={() => go('/about')}>About, sources & licenses</button>

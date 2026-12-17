@@ -5,6 +5,8 @@
 //  2. typo fallback: any trigram of any word matches, then candidates are scored by trigram overlap
 //  Source priority (CNF > USDA > label > community) breaks near-ties.
 
+import { STAPLES } from './staples.ts';
+
 export type Query = (sql: string, params: unknown[]) => Record<string, any>[];
 
 export type SearchHit = {
@@ -52,7 +54,7 @@ function wordScore(word: string, textWords: string[]) {
   let best = 0;
   const tq = trigrams(word);
   for (const tw of textWords) {
-    if (tw === word) return 1;
+    if (tw === word || stem(tw) === word) return 1;
     if (tw.startsWith(word)) best = Math.max(best, 0.95);
     else if (tw.includes(word)) best = Math.max(best, 0.8);
     else if (tw.length >= 3) {
@@ -74,6 +76,12 @@ function headWord(name: string) {
   return seg.split(' ')[0] ?? '';
 }
 
+const UNUSUAL = new Set(['flour', 'powder', 'dried', 'dry', 'dehydrated', 'substitute', 'imitation', 'chip', 'peel', 'leave', 'syrup', 'mix',
+  'goat', 'duck', 'goose', 'quail', 'wild', 'glutinous', 'buttermilk', 'sandwich', 'cookie', 'whitener', 'sprouted', 'seasoning', 'heart', 'liver', 'stalk']);
+
+const pinKey = (text: string) => [...queryWords(text), ...numberTokens(text)].sort().join(' ');
+const PINS = new Map(STAPLES.flatMap(([id, names]) => names.split('|').map((n) => [pinKey(n), id] as const)));
+
 export function scoreHit(words: string[], row: Record<string, any>, nums: string[] = []) {
   const text = normalize([row.name_en, row.name_fr, row.brand].filter(Boolean).join(' '));
   const textWords = text.split(' ');
@@ -83,7 +91,10 @@ export function scoreHit(words: string[], row: Record<string, any>, nums: string
   for (const n of nums) s += textWords.includes(n) ? 0.2 : -0.2;
   // The first word of a food name is its "head" ("Chicken, broiler, breast…"): matching it matters most.
   const heads = [row.name_en, row.name_fr].filter(Boolean).map(headWord);
-  if (words.some((w) => heads.some((h) => h.startsWith(w)))) s += 0.15;
+  if (words.some((w) => heads.some((h) => h === w || stem(h) === w))) s += 0.15;
+  else if (words.some((w) => heads.some((h) => h.startsWith(w)))) s += 0.08; // still typing, or "salmon" ~ "Salmonberry"
+  // "apple" should not lead with apple powder or dried apple unless that was typed.
+  if (textWords.some((w) => UNUSUAL.has(stem(w)) && !words.includes(stem(w)))) s -= 0.1;
   // Source priority: lab-analysed data (CNF, then USDA) ahead of label/community data. The step is large
   // enough that a verified food matching every word beats a community product with a nicer-looking name.
   s -= (row.rank - 1) * 0.09;
@@ -100,6 +111,9 @@ export function searchFoods(q: Query, text: string, limit = 40): SearchHit[] {
   const add = (rows: Record<string, any>[]) => {
     for (const r of rows) if (!seen.has(r.id)) seen.set(r.id, { ...(r as any), score: scoreHit(words, r, nums) });
   };
+  // 0) an everyday word ("egg", "riz cuit"): the ordinary official entry goes first
+  const pin = PINS.get(pinKey(text));
+  if (pin) for (const r of q(`SELECT ${COLS} FROM food f WHERE f.src='cnf' AND f.src_id=? AND f.hidden=0`, [pin])) seen.set(r.id, { ...(r as any), score: 9 });
   // 1) all words present as substrings
   add(q(`SELECT ${COLS} FROM food_fts JOIN food f ON f.id = food_fts.rowid
          WHERE food_fts MATCH ? AND f.hidden = 0 ORDER BY f.rank, length(f.name_en) LIMIT 300`, [words.map(fts).join(' AND ')]));

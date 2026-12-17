@@ -77,7 +77,7 @@ export function AddView({ params }: { params: Record<string, string> }) {
 
       {tab === 'search' && (
         <>
-          <input class="search" type="search" autoFocus placeholder="Search in English or French… e.g. poulet, chicken breast" value={q}
+          <input class="search" type="search" autoFocus placeholder="Search foods (English or French)" value={q}
             onInput={(e) => setQ((e.target as HTMLInputElement).value)} />
           {err && <p class="error">{err}</p>}
           {busy && <p class="hint">Searching…</p>}

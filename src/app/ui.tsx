@@ -57,7 +57,7 @@ export function NutrientTable({ totals, targets, compact }: { totals: Totals; ta
                 <span class={'nv' + (fmt(a, n.decimals) === 'no data' ? ' nodata' : '')}>
                   {fmt(a, n.decimals)}{fmt(a, n.decimals) !== 'no data' && <small> {n.unit}</small>}
                 </span>
-                {t && <span class="nt">{targetText(t)}</span>}
+                {targets && <span class="nt">{targetText(t)}</span>}
                 {t && a && a.of > a.missing && <Bar value={a.value} t={t} />}
                 {missing && <span class="nmiss" title="Some foods have no data for this nutrient, so the real total is at least this much.">{a.missing} food{a.missing > 1 ? 's' : ''} no data</span>}
               </div>

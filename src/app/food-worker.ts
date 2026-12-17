@@ -46,35 +46,77 @@ async function fetchBytes(url: string, total: number) {
 let BASE = '';
 const dataUrl = (f: string) => new URL('data/' + f, BASE || self.location.href).href;
 
+const fileFor = (meta: any) => `/foods-${meta.version.replace(/[^0-9A-Za-z]/g, '')}.sqlite`;
+
+async function update(pool: any, have: string, meta: any) {
+  if (!meta || fileFor(meta) === have) return;
+  const want = fileFor(meta);
+  const bytes = await fetchBytes(dataUrl('foods.sqlite.gz'), meta.gzBytes ?? 0);
+  progress('install');
+  await pool.importDb(want, bytes);
+  const next = new pool.OpfsSAHPoolDb(want);
+  next.exec('PRAGMA query_only = 1; PRAGMA cache_size = -32000');
+  next.selectValue('SELECT count(*) FROM source');
+  const old = db;
+  db = next;
+  version = want;
+  old.close();
+  pool.unlink(have);
+}
+
+let openDone = () => {};
 async function open() {
-  const sqlite3 = await sqlite3InitModule();
+  const slow = setTimeout(() => { if (!db) progress('open'); }, 900); // only mention it when it takes a while
+  openDone = () => clearTimeout(slow);
   let metaErr = '';
-  const meta = await fetch(dataUrl('foods-meta.json'), { cache: 'no-cache' })
+  const metaReq = fetch(dataUrl('foods-meta.json'), { cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : ((metaErr = `server answered ${r.status}`), null)))
     .catch(() => ((metaErr = 'offline'), null));
+  const sqlite3 = await sqlite3InitModule();
   let pool: any = null;
-  try {
-    pool = await sqlite3.installOpfsSAHPoolVfs({ name: 'fuel-log-foods' });
-  } catch (e) {
-    console.warn('On-device storage (OPFS) unavailable, using memory only:', e);
+  // Right after a reload the old page can still hold the files for a moment. Retry before falling back
+  // to a memory copy, which would download the whole database again.
+  for (let i = 0; i < 6 && !pool; i++) {
+    try {
+      pool = await sqlite3.installOpfsSAHPoolVfs({ name: 'fuel-log-foods', forceReinitIfPreviouslyFailed: true } as any);
+    } catch (e) {
+      if (i === 5 || !(navigator.storage as any)?.getDirectory) { console.warn('On-device storage (OPFS) unavailable, using memory only:', e); break; }
+      await new Promise((r) => setTimeout(r, 400));
+    }
   }
   if (pool) {
     storage = 'opfs';
     const files: string[] = pool.getFileNames();
     const have = files.find((f) => f.startsWith('/foods-'));
-    const want = meta ? `/foods-${meta.version.replace(/[^0-9A-Za-z]/g, '')}.sqlite` : have;
+    if (have) {
+      // Open the stored copy right away; look for a newer database in the background.
+      try {
+        db = new pool.OpfsSAHPoolDb(have);
+        db.exec('PRAGMA query_only = 1; PRAGMA cache_size = -32000');
+        db.selectValue('SELECT count(*) FROM source');
+        version = have;
+        progress('ready');
+        metaReq.then((m) => update(pool, have, m)).catch((e) => console.warn('Food database update failed, keeping the current one:', e)).finally(() => progress('ready'));
+        return;
+      } catch (e) {
+        console.warn('Stored food database is unreadable, downloading it again:', e);
+        db?.close();
+        db = null;
+      }
+    }
+    const meta = await metaReq;
+    const want = meta ? fileFor(meta) : null;
     if (!want) throw new Error(metaErr === 'offline'
       ? 'The food database has not been downloaded yet and you are offline. Connect to the internet once to set it up.'
       : `The food database could not be found on the server (${metaErr}). Was "npm run data" run before building?`);
-    if (have !== want) {
-      const bytes = await fetchBytes(dataUrl('foods.sqlite.gz'), meta?.gzBytes ?? 0);
-      progress('install');
-      await pool.importDb(want, bytes);
-      for (const f of files) if (f !== want) pool.unlink(f);
-    }
+    for (const f of files) pool.unlink(f);
+    const bytes = await fetchBytes(dataUrl('foods.sqlite.gz'), meta.gzBytes ?? 0);
+    progress('install');
+    await pool.importDb(want, bytes);
     db = new pool.OpfsSAHPoolDb(want);
     version = want;
   } else {
+    const meta = await metaReq;
     if (!meta) throw new Error('Offline and no on-device storage: the food database cannot load.');
     const bytes = await fetchBytes(dataUrl('foods.sqlite.gz'), meta.gzBytes ?? 0);
     db = new sqlite3.oo1.DB();
@@ -84,7 +126,7 @@ async function open() {
     if (rc) throw new Error('Could not open the food database (code ' + rc + ').');
     version = meta.version;
   }
-  db.exec('PRAGMA query_only = 1');
+  db.exec('PRAGMA query_only = 1; PRAGMA cache_size = -32000');
   progress('ready');
 }
 
@@ -97,6 +139,7 @@ function per100(foodId: number) {
 }
 
 const api: Record<string, (...a: any[]) => any> = {
+  init() {}, // just opens the database
   status() {
     const counts = q('SELECT src, count(*) n FROM food WHERE hidden=0 GROUP BY src', []);
     return { storage, version, counts };
@@ -135,7 +178,7 @@ self.onmessage = async (e: MessageEvent<Msg & { base?: string }>) => {
   const { id, method, args } = e.data;
   if (e.data.base) BASE = e.data.base;
   try {
-    if (!ready) ready = open();
+    if (!ready) ready = open().finally(() => openDone());
     await ready;
     post({ id, result: await api[method](...args) });
   } catch (err) {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { foods, type DbFood } from '../foods.ts';
+import { foods, dbProgress, type DbFood } from '../foods.ts';
 import { store, uid, MEALS, type Entry, type FoodSnap, type Meal, type MyFood } from '../store.ts';
 import { sumItems, edibleGrams, cookedFromRaw, rawFromCooked, round } from '../../shared/nutrition.ts';
 import { go, say, today, snapFromDb, snapFromMy, SOURCE_SHORT, FLAG_TEXT } from '../util.ts';
@@ -33,7 +33,7 @@ export function FoodView({ ref_, params }: { ref_: string; params: Record<string
   if (err) return <div class="page"><p class="error">{err}</p><button onClick={() => history.back()}>Back</button></div>;
   // A logged entry keeps its own snapshot, even if the database changed since.
   const snap: FoodSnap | null = entry?.food ?? (db ? snapFromDb(db) : my ? snapFromMy(my) : null);
-  if (!snap) return <div class="page"><p class="hint">Loading…</p></div>;
+  if (!snap) return <div class="page"><p class="hint">{dbProgress.value ? 'Getting the food database ready. This food will appear as soon as it is done.' : 'Loading…'}</p></div>;
 
   const portions: Portion[] = [{ label: 'grams', grams: 1 }];
   for (const p of db?.portions ?? []) if (!/^\s*[0-9.]+\s*g\s*$/i.test(p.label_en)) portions.push({ label: p.label_en + (p.kind === 'yield' ? ' (prepared)' : ''), grams: p.grams });
@@ -72,18 +72,18 @@ export function FoodView({ ref_, params }: { ref_: string; params: Record<string
       {snap.badge === 'community' && <p class="note">Community data from Open Food Facts: passed automatic checks but not verified. Compare with your package once.</p>}
       {my?.partial?.length ? <p class="note">Some ingredients have no data for: {my.partial.join(', ')}. Those show as "no data".</p> : null}
 
-      {db && (state || db.pairs.length > 0) && (
+      {db && (state === 'raw' || state === 'cooked' || db.pairs.length > 0) && (
         <section class="card">
-          <h3>Did you weigh it raw or cooked?</h3>
-          <p class="hint">Pick the entry that matches the state you weighed. Raw and cooked weights are very different (water loss).</p>
-          <div class="chips">
+          <h3>{db.pairs.length ? 'Did you weigh it raw or cooked?' : `This entry is for ${state === 'raw' ? 'raw / dry' : 'cooked'} weight`}</h3>
+          <p class="hint">{db.pairs.length ? 'Pick the entry that matches the state you weighed.' : `If you weighed it ${state === 'raw' ? 'cooked' : 'raw'}, search for that version instead.`} Raw and cooked weights are very different (water loss).</p>
+          {db.pairs.length > 0 && <div class="chips">
             <span class="chip on">{state === 'cooked' ? 'Cooked (this entry)' : state === 'raw' ? 'Raw / dry (this entry)' : 'This entry'}</span>
             {[...raw, ...cooked].slice(0, 6).map((x) => (
               <button class="chip" onClick={() => go('/food/' + encodeURIComponent('db:' + x.id), { ...params, entry: undefined } as any)}>
                 {x.state === 'cooked' ? 'Cooked: ' : 'Raw: '}{x.name_en.replace(/^[^,]+,\s*/, '').slice(0, 48)}
               </button>
             ))}
-          </div>
+          </div>}
           {db.yields.length > 0 && (
             <div class="yields">
               <h4>Official USDA cooking yields (cooked weight as % of raw)</h4>
