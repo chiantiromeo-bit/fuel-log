@@ -33,9 +33,9 @@ export function AddView({ params }: { params: Record<string, string> }) {
 
   useEffect(() => {
     clearTimeout(timer.current);
-    if (queryWords(q).length === 0) { setHits([]); return; }
+    if (queryWords(q).length === 0) { setHits([]); setBusy(false); return; }
+    setBusy(true);
     timer.current = setTimeout(async () => {
-      setBusy(true);
       try {
         setHits(await foods.search(q, 50));
         setErr(null);

@@ -117,8 +117,9 @@ export function searchFoods(q: Query, text: string, limit = 40): SearchHit[] {
   // 1) all words present as substrings
   add(q(`SELECT ${COLS} FROM food_fts JOIN food f ON f.id = food_fts.rowid
          WHERE food_fts MATCH ? AND f.hidden = 0 ORDER BY f.rank, length(f.name_en) LIMIT 300`, [words.map(fts).join(' AND ')]));
-  // 2) typo-tolerant: any trigram, scored afterwards
-  if (seen.size < limit) {
+  // 2) typo-tolerant: any trigram, scored afterwards. Reads far more of the database (seconds on a cold
+  //    start), so only when the words as typed found next to nothing.
+  if (seen.size < Math.min(limit, 5)) {
     const grams = [...new Set(words.flatMap((w) => [...trigrams(w)]))];
     add(q(`SELECT ${COLS} FROM food_fts JOIN food f ON f.id = food_fts.rowid
            WHERE food_fts MATCH ? AND f.hidden = 0 ORDER BY bm25(food_fts) LIMIT 400`, [grams.map(fts).join(' OR ')]));
